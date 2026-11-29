@@ -110,3 +110,4 @@
 
 - `parameter_sensitivity.csv`의 C 행("승컴 미실험")은 이제 맞지 않아요.
 - 승컴 C 0.50/0.75 × 3 결과는 `result/param-20261127-analysis/`에 있어요. 이 파일은 덮어쓰지 않았어요.
+- 11-30: γ 0.99/0.95/0.90 × 3도 승컴에서 끝났어요. γ·C 최종 결과와 집컴용 `param_sensitivity_figure.csv`는 `result/param-20261127-analysis/`에 있어요. `parameter_sensitivity.csv`의 γ·C 행은 이 폴더로 대체돼요.
