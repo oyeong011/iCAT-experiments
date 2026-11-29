@@ -206,3 +206,16 @@
 - phaseB-run host_pages=5153413 gc_pages=88394 WAF=1.017153
 - ycsb-load [OVERALL], Throughput(ops/sec), 26466.22909167902
 - ycsb-run [OVERALL], Throughput(ops/sec), 60676.52803071209
+
+### param-20261127 mixFYF pf-g90 rep2 — started 2026-11-29T22:48:08+09:00
+- FIO-Fast 1800s -> YCSB-A (load 250000 records + run, 1800s total) -> FIO-Fast 1800s; Table-3 prep; seeds hot/warm/cold=20260912/20261012/20261112; icat_seed=2026111402; module `/home/oy/iCAT/buildoutput/nvmev-pf-g90.ko`; evidence `/home/oy/iCAT/result/param-20261127/raw/mixFYF-pf-g90-rep2`.
+
+- Finished 2026-11-30T00:19:41+09:00; mixFYF pf-g90 exit=0; evidence `/home/oy/iCAT/result/param-20261127/raw/mixFYF-pf-g90-rep2`; cleanup attempted.
+- total host_bytes=613004640256 host_pages=149659336 gc_pages=163784019 WAF=2.094379
+- phaseA(test4) host_pages=72028625 gc_pages=64285842 WAF=1.892504
+- phaseB(sqlite-a) host_pages=5628730 gc_pages=310763 WAF=1.055210
+- phaseC(test4) host_pages=72001981 gc_pages=99187414 WAF=2.377565
+- phaseB-load host_pages=452310 gc_pages=187071 WAF=1.413590
+- phaseB-run host_pages=5176420 gc_pages=123692 WAF=1.023895
+- ycsb-load [OVERALL], Throughput(ops/sec), 27448.397013614405
+- ycsb-run [OVERALL], Throughput(ops/sec), 58304.71285385231
