@@ -1,0 +1,18 @@
+2026-11-30T07:56:26+09:00 root-switch-16g started; waiting for revF to finish normally
+2026-11-30T07:56:56+09:00 wrote /etc/default/grub.d/99-nvmevirt.cfg: GRUB_CMDLINE_LINUX="${GRUB_CMDLINE_LINUX} memmap=16G\\\$4G"
+Sourcing file `/etc/default/grub'
+Sourcing file `/etc/default/grub.d/99-icat-kernel.cfg'
+Sourcing file `/etc/default/grub.d/99-nvmevirt.cfg'
+Generating grub configuration file ...
+Found linux image: /boot/vmlinuz-7.0.0-34-generic
+Found initrd image: /boot/initrd.img-7.0.0-34-generic
+Found linux image: /boot/vmlinuz-7.0.0-31-generic
+Found initrd image: /boot/initrd.img-7.0.0-31-generic
+Found memtest86+ 64bit EFI image: /boot/memtest86+x64.efi
+Warning: os-prober will be executed to detect other bootable partitions.
+Its output will be used to detect bootable binaries on them and create new boot entries.
+Found Windows Boot Manager on /dev/nvme0n1p2@/EFI/Microsoft/Boot/bootmgfw.efi
+Adding boot menu entry for UEFI Firmware Settings ...
+done
+2026-11-30T07:56:58+09:00 grub.cfg now has:       5 memmap=16G\$4G 
+2026-11-30T07:56:58+09:00 GRUB switched (no-reboot variant: PID 1 not answering on D-Bus); manual reboot required
