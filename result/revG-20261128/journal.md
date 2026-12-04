@@ -11,3 +11,19 @@
 - phaseB-run host_pages=457224 gc_pages=172203 WAF=1.376627
 - ycsb-load [OVERALL], Throughput(ops/sec), 30196.88368160406
 - ycsb-run [OVERALL], Throughput(ops/sec), 80821.74653108875
+
+## 2026-12-05 checker v2
+check-run.py: kernel-log classification replaced by kernel_log_classify.py (desktop-session user-space faults and the exact nvmev taint warning are counted separately; every other fault line stays an anomaly). v1 kept as check-run.py.v1-orig-20261128. Old smoke revG-v4 re-judged OK (checks-rejudge-v2-20261205.tsv). Details: EXPERIMENT_LOG.md 2026-12-05. WAF/geometry/CPU/YCSB/FIO/init checks, durations, seeds unchanged.
+
+### revG-20261128 mixFYF revG-random rep1 — started 2026-12-05T00:10:07+09:00
+- FIO-Fast 120s -> YCSB-A (load 250000 records + run, 120s total) -> FIO-Fast 120s; Table-3 prep; seeds hot/warm/cold=20260911/20261011/20261111; icat_seed=2026111401; module `/home/oy/iCAT/buildoutput/nvmev-revG-random.ko`; evidence `/home/oy/iCAT/result/revG-20261128/raw/mixFYF-revG-random-rep1-smoke120`.
+
+- Finished 2026-12-05T00:22:58+09:00; mixFYF revG-random exit=0; evidence `/home/oy/iCAT/result/revG-20261128/raw/mixFYF-revG-random-rep1-smoke120`; cleanup attempted.
+- total host_bytes=82447630336 host_pages=20128816 gc_pages=17336818 WAF=1.861293
+- phaseA(test4) host_pages=9630386 gc_pages=8506416 WAF=1.883289
+- phaseB(sqlite-a) host_pages=898228 gc_pages=252242 WAF=1.280822
+- phaseC(test4) host_pages=9600202 gc_pages=8578160 WAF=1.893540
+- phaseB-load host_pages=452484 gc_pages=172548 WAF=1.381335
+- phaseB-run host_pages=445744 gc_pages=79694 WAF=1.178789
+- ycsb-load [OVERALL], Throughput(ops/sec), 30875.632950475483
+- ycsb-run [OVERALL], Throughput(ops/sec), 75557.10406447091

@@ -1,4 +1,4 @@
-# revG-20261128 capacity analysis (auto, 2026-11-30T08:13:15)
+# revG-20261128 capacity analysis (auto, 2026-12-05T00:22:59)
 
 - runs: 6 (invalid: 0)
 - files: runs.csv, stats.csv, capacity_table.csv, capacity_comparison_16g.csv

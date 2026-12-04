@@ -31,7 +31,11 @@ if not V.run_ok(d): prob.append('validity: ' + '; '.join(V.reasons(d)))
 kl = ''
 for f in ('kernel.log', 'kernel-final.log'):
     if (d / f).exists(): kl += (d / f).read_text(errors='replace')
-bad = [l for l in kl.splitlines() if re.search(r'BUG:|WARNING:|Oops|Call Trace|general protection|segfault', l)]
+# v2 (2026-12-05): classify instead of grep. Desktop-session user-space faults and the known nvmev taint warning are recorded, not anomalies.
+sys.path.insert(0, str(C)); import kernel_log_classify as KC
+kc = KC.classify(kl)
+info['checker'] = 'v2-20261205'; info['gui_userspace_faults'] = len(kc['gui_userspace']); info['known_warnings'] = len(kc['known_warnings'])
+bad = kc['anomalies']
 if bad: prob.append(f'kernel errors {len(bad)}: {bad[0][:120]}')
 # revF: the loaded module must report the pre-registered gamma / C (kernel WATGC_V2 init lines, all 4 partitions)
 EXP = {'revG-v4': (65503, 16384, 4), 'revG-random': (65503, 16384, 9)}   # revG: default gamma / C; VARIANT 4 (iCAT-v4) or 9 (Random)
