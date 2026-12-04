@@ -53,3 +53,16 @@ check-run.py: kernel-log classification replaced by kernel_log_classify.py (desk
 - phaseB-run host_pages=5769817 gc_pages=97890 WAF=1.016966
 - ycsb-load [OVERALL], Throughput(ops/sec), 30182.30109863576
 - ycsb-run [OVERALL], Throughput(ops/sec), 77495.22881822784
+
+### revG-20261128 mixFYF revG-v4 rep2 — started 2026-12-05T05:28:54+09:00
+- FIO-Fast 1800s -> YCSB-A (load 250000 records + run, 1800s total) -> FIO-Fast 1800s; Table-3 prep; seeds hot/warm/cold=20260912/20261012/20261112; icat_seed=2026111402; module `/home/oy/iCAT/buildoutput/nvmev-revG-v4.ko`; evidence `/home/oy/iCAT/result/revG-20261128/raw/mixFYF-revG-v4-rep2`.
+
+- Finished 2026-12-05T08:01:44+09:00; mixFYF revG-v4 exit=0; evidence `/home/oy/iCAT/result/revG-20261128/raw/mixFYF-revG-v4-rep2`; cleanup attempted.
+- total host_bytes=1206857265152 host_pages=294642887 gc_pages=266934287 WAF=1.905959
+- phaseA(test4) host_pages=144054190 gc_pages=122180191 WAF=1.848154
+- phaseB(sqlite-a) host_pages=6585727 gc_pages=330060 WAF=1.050117
+- phaseC(test4) host_pages=144002970 gc_pages=144424036 WAF=2.002924
+- phaseB-load host_pages=452484 gc_pages=199405 WAF=1.440690
+- phaseB-run host_pages=6133243 gc_pages=130655 WAF=1.021303
+- ycsb-load [OVERALL], Throughput(ops/sec), 28968.713789107762
+- ycsb-run [OVERALL], Throughput(ops/sec), 77654.08924927356
