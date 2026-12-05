@@ -1,0 +1,104 @@
+{
+ "generated_by": "analysis/final_revision/capG_deliverables.py",
+ "host": "GoCom (AMD Ryzen 5 3600XT, 32 GiB RAM)",
+ "kernel": "7.0.0-31-generic",
+ "kernel_cmdline_16g": "memmap=16G$4G",
+ "namespace_mib": 15311,
+ "workload": "FIO-Fast -> YCSB-A -> FIO-Fast (mixFYF), phases 1800 s",
+ "checker": "check-run.py v2-20261205 (kernel_log_classify.py)",
+ "modules_sha256": [
+  "d16031935604c16bf5107183d650d2093beecf86a67d6b0276ea8e37f582858e  buildoutput/nvmev-revG-v4.ko",
+  "9206fdd3269ead148ee23e86e99e8fb00057fc47e52e88a96c18a32b3dd163f8  buildoutput/nvmev-revG-random.ko"
+ ],
+ "new_runs_16gib": 6,
+ "reused_8gib_runs": 6,
+ "runs": {
+  "8 GiB/iCAT-v4/rep1": {
+   "host_pages": 149768258,
+   "gc_pages": 168146988,
+   "waf": 2.122714,
+   "exit": "0"
+  },
+  "8 GiB/iCAT-v4/rep2": {
+   "host_pages": 149767320,
+   "gc_pages": 169384505,
+   "waf": 2.130984,
+   "exit": "0"
+  },
+  "8 GiB/iCAT-v4/rep3": {
+   "host_pages": 149793337,
+   "gc_pages": 169495025,
+   "waf": 2.131526,
+   "exit": "0"
+  },
+  "8 GiB/Random Selection/rep1": {
+   "host_pages": 149746261,
+   "gc_pages": 198632831,
+   "waf": 2.326463,
+   "exit": "0"
+  },
+  "8 GiB/Random Selection/rep2": {
+   "host_pages": 149808240,
+   "gc_pages": 199012798,
+   "waf": 2.32845,
+   "exit": "0"
+  },
+  "8 GiB/Random Selection/rep3": {
+   "host_pages": 149883589,
+   "gc_pages": 197551077,
+   "waf": 2.31803,
+   "exit": "0"
+  },
+  "16 GiB/iCAT-v4/rep1": {
+   "host_pages": 295477029,
+   "gc_pages": 264379516,
+   "waf": 1.894755,
+   "exit": "0"
+  },
+  "16 GiB/iCAT-v4/rep2": {
+   "host_pages": 294642887,
+   "gc_pages": 266934287,
+   "waf": 1.905959,
+   "exit": "0"
+  },
+  "16 GiB/iCAT-v4/rep3": {
+   "host_pages": 294334132,
+   "gc_pages": 263313957,
+   "waf": 1.894609,
+   "exit": "0"
+  },
+  "16 GiB/Random Selection/rep1": {
+   "host_pages": 294274847,
+   "gc_pages": 276029456,
+   "waf": 1.937999,
+   "exit": "0"
+  },
+  "16 GiB/Random Selection/rep2": {
+   "host_pages": 294188987,
+   "gc_pages": 274389623,
+   "waf": 1.932698,
+   "exit": "0"
+  },
+  "16 GiB/Random Selection/rep3": {
+   "host_pages": 295314818,
+   "gc_pages": 272552103,
+   "waf": 1.922921,
+   "exit": "0"
+  }
+ },
+ "files_sha256": {
+  "result/revG-20261128-analysis/analysis.md": "b364d0a2e8e249203421f9ea42f0159a58f0a2212ceafe0ff21468c87b3aae23",
+  "result/revG-20261128-analysis/capacity_change_by_policy.csv": "3d10cead3c333264ed55629a2d00007e05baae807525b969b848463cace016fb",
+  "result/revG-20261128-analysis/capacity_comparison_16g.csv": "80cdc3522b22f4e014fe191216f954c3d98f7b49fe6fad2320284d8959224998",
+  "result/revG-20261128-analysis/capacity_table.csv": "4afe67c0d8e42214b16d804fdbad777b445e9aaa6dfe7127046554470edc7126",
+  "result/revG-20261128-analysis/checker_before_after.md": "6a78b2b1f1efab51c287e6a854e01b90e6b0725a170a961938e95d898aa4b767",
+  "result/revG-20261128-analysis/figures/figA_16gib_policy_comparison.pdf": "dae4b47b2b07fb6a7e43a7385be27a93e1f40210ffd6059711ada392a2774992",
+  "result/revG-20261128-analysis/figures/figA_16gib_policy_comparison.png": "4c2fda0db2e2b10a8b8e08f2daae0cd037d09132e1781ec3b4b92683578d9823",
+  "result/revG-20261128-analysis/figures/figB_capacity_policy_comparison.pdf": "0a0bf46dcb74f5b987e704a8ddd8515827dd4a5bb7a7fbef9e05b9f1978a277e",
+  "result/revG-20261128-analysis/figures/figB_capacity_policy_comparison.png": "169a037d0346ae7c275e30f62d0d14b12277f9087ebb96ce5881a2d282ac0973",
+  "result/revG-20261128-analysis/integrity_check.csv": "f2ba9ae55ca626cf9b6ed02e73d503831c2c3a37ec7c479b302d5df552efaeff",
+  "result/revG-20261128-analysis/random_vs_icat.csv": "af98fbf0938d2332f65733f81fe9a2c4ba38a5cfae3c7936ac55335b69601a96",
+  "result/revG-20261128-analysis/runs.csv": "9d038df332e1164d1b5447475d932686625007f80a85d72df3172ae5466bd9b1",
+  "result/revG-20261128-analysis/stats.csv": "912e12c58a8c54f5fc3277b6caf07a3f9210404365ee355891764d9894a9fc95"
+ }
+}

@@ -14800,3 +14800,27 @@ Original arm03 mismatch: module1198937595904 vs block1198938116096 bytes, differ
 - 사용자 결정: 블록 크기 유지·블록 수 2배 (BLKS_PER_PLN 16384), FIO 쓰기량 2배·IOPS 유지·작업 영역 12 GiB, YCSB 유지, revF 종료 후 자동 전환·재부팅·자동 시작.
 - revG-src = revA-src + ICAT_BLKS_PER_PLN #ifdef + Kbuild ICAT_EXTRA. 기본 빌드 objdump = revA-v4/revA-random 0줄. 16 GiB 빌드는 블록 수 상수만 다름.
 - 러너/safety: cmdline memmap=16G$4G 없으면 거부, insmod 후 16383 MiB·lines=16384·64 KiB 블록 확인. crontab @reboot boot-start.sh 설치. root-switch-16g.sh는 사용자가 sudo로 실행 필요 (GRUB·재부팅 권한 없음).
+
+## 2026-11-30 07:55 revG-20261128: 16 GiB 전환 시도 (고컴)
+- 사용자 지시: 고컴에서 γ/C 추가 반복 실험 없음(승컴 담당). revF 결과(11-28 01:59 정상 종료, 6/6 OK)는 예비·독립 검증 자료로 보존. revG 진행.
+- 11-29: `systemd-run` 전환 실패 ("Failed to start transient service unit: Connection timed out"). PID 1이 D-Bus에 응답하지 않음 (`systemctl` 전부 시간 초과, journald "Failed to send WATCHDOG=1 … Transport endpoint is not connected" 반복, 가동 59일).
+- 대응: `root-switch-16g-noreboot.sh` (원본과 같은 검사·전환, 마지막 `systemctl reboot`만 제거) 를 pkexec로 직접 실행한 뒤 `systemctl reboot -ff`(커널 직접 재부팅, sync 후)로 재부팅. 실험·NVMeVirt는 실행 중 아님.
+- 편의용 링크 `result/rev6-20261128 -> revG-20261128` 추가 (경로 오타 대비, 데이터 아님).
+- 07:56 GRUB 전환 성공 (switch.log: grub.cfg memmap=16G 5건, 8G 0건). 변형 스크립트 마지막 echo의 $4가 set -u에 걸려 exit 1 → 재부팅 단계 미실행. echo 이스케이프 수정 후 pkexec로 재부팅만 다시 요청.
+## 2026-12-05 고컴 revG-20261128: 검사기 v2 (check-run 로그 분류 수정) 및 큐 재시작
+- 상태 확인: `/proc/cmdline` memmap=16G$4G, `sudo cat /proc/iomem` 100000000-4ffffffff Reserved(16 GiB), 500000000-82f37ffff System RAM, `lsmem` 총 16G online, 호스트 CPU Ryzen 5 3600XT. 8 GiB GRUB 설정은 백업(`99-nvmevirt.cfg.8g-backup-revG`) 보존. 장치·큐 프로세스 없음(실행 중이 아님).
+- 오탐 원인: v1 `check-run.py`는 `BUG:|WARNING:|Oops|Call Trace|general protection|segfault` 한 줄 정규식으로 `kernel.log`와 `kernel-final.log`(전체 dmesg)를 훑었다. smoke(revG-v4)에서 걸린 14건(`kernel errors 14`)은 전부 데스크톱 세션 프로세스의 사용자 공간 오류였다: xfdesktop·xfce4-power-man의 libICE segfault, light-locker·gnome-shell의 libglib `trap int3`. NVMeVirt/GC 오류는 없었다.
+- 수정(로그 분류만): 새 `kernel_log_classify.py`. 줄 형식 `NAME[PID]: segfault at … in LIB[` / `traps: NAME[PID] trap int3 … in LIB[`를 파싱해 프로세스 이름이 데스크톱 세션(xfdesktop, xfce4-*, light-locker, gnome-shell, gvfsd*)이면 `gui_userspace`로 따로 센다. nvmev 서명 경고는 정확히 `nvmev: module verification failed: signature and/or required key missing - tainting kernel` 한 줄만 `known_warnings`. 그 밖의 fault 줄(Oops, panic, kernel BUG, Call Trace, GPF, WARNING, fio/java 등 실험 프로세스의 segfault/trap, nvmev·WATGC·nvme1+ 의 fail/error/invalid, I/O error, EXT4 error, OOM, lockup)은 모두 ANOMALY. `gvfsd*`는 사용자가 지정한 4종 밖이지만 같은 데스크톱 세션 데몬이라 목록에 넣었다(kernel-final.log에 gvfsd-fuse segfault 1건). 호스트 시스템 디스크 nvme0의 부팅 메시지("missing or invalid SUBNQN")는 nvme1+ 가 아니므로 대상이 아니다.
+- 바꾸지 않은 것: WAF 계산(두 경로), 16 GiB 구성 검사, γ/C/VARIANT 검사, YCSB·FIO 검사, CPU 검사, 실험 시간·seed·워크로드·정책 모듈. v1 원본은 `check-run.py.v1-orig-20261128`로 보존, 기존 `checks.tsv`는 그대로 둔다.
+- 테스트(`test_kernel_log_classify.py`, 4개 모두 OK): GUI 4종·taint 정상 분류, Oops/panic/kernel BUG/NVMeVirt 초기화 실패/Call Trace/GC 오류/GPF/실험 프로세스 segfault·trap/다른 모듈 서명 메시지/WARNING/I/O error 전부 ANOMALY. 첫 실행에서 소문자 `kernel BUG at`을 놓치는 결함과 nvme0 부팅 메시지 오탐을 찾아 고쳤다.
+- 기존 smoke 재판정: v1 = ANOMALY(kernel errors 14), v2 = **OK**(gui_userspace_faults=25, known_warnings=2, 실제 커널 오류 0). 기록 `checks-rejudge-v2-20261205.tsv`. WAF 1.877392는 참고값이고 본 실험 반복에 넣지 않는다.
+- 실행 순서 변경(사용자 지시 12-05): 사전 등록 순서(v4-1, random-1, random-2, v4-2, random-3, v4-3) 대신 v4-1, random-1, v4-2, random-2, v4-3, random-3 (`queue-order.user-20261205.txt`). 사전 등록 파일은 보존. 반복 블록 균형은 같다. `queue-revG-20261205.sh`는 revG-v4 smoke를 다시 하지 않고(이미 exit 0, v2 OK) revG-random smoke만 하고 본 큐로 간다.
+
+## 2026-12-05 고컴 revG-20261128: 본 실험 6회 완료와 통합 분석
+- 큐 재시작 00:10 (검사기 v2, 순서 v4-1, random-1, v4-2, random-2, v4-3, random-3; 사전 등록 순서에서 변경, 사유는 위 12-05 항목). revG-random smoke 00:10–00:22 exit 0, v2 OK (WAF 1.861293, 본 반복에 불포함). 본 큐 00:23–15:40, 6/6 exit 0, check-run v2 OK, 재시도·실패 0.
+- 16 GiB WAF (원본 summary.txt에서 1+gc/host로 재계산, check-run 값과 일치): iCAT-v4 1.894755 / 1.905959 / 1.894609 (평균 1.8984, SD 0.0065), Random 1.937999 / 1.932698 / 1.922921 (평균 1.9312, SD 0.0076). Random 대비 개선 1.70 %, ΔWAF 0.0328 (Welch 95 % CI [0.0165, 0.0490], p=0.005, n=3).
+- 8 GiB (기존 revA, 재실행 없음): iCAT-v4 2.1284, Random 2.3243, 개선 8.43 %, ΔWAF 0.1959 [0.1840, 0.2079].
+- 해석의 한계: 개선율이 8 GiB 8.4 %에서 16 GiB 1.7 %로 줄었다. 8 GiB와 16 GiB는 다른 배치(revA 11-14, revG 12-05, 재부팅 후)라 용량 효과와 배치 효과를 분리할 수 없다. 반복 3회, 한 호스트, 한 워크로드(mixFYF)다. 두 용량 모두 iCAT-v4가 Random보다 낮지만, 16 GiB에서 iCAT의 우위는 1.7 %로 작다.
+- 무결성: 12개 run 모두 exit 0, summary 합계 = 4개 파티션 합계, seed 기록 일치(`integrity_check.csv`), 환경: kernel 7.0.0-31, memmap=16G$4G, `/proc/iomem` 100000000-4ffffffff Reserved, 네임스페이스 15,311 MiB. 모듈 sha256 d1603193…(v4), 9206fdd3…(random).
+- 산출물: `result/revG-20261128-analysis/` (random_vs_icat.csv, capacity_change_by_policy.csv, integrity_check.csv, manifest.json, figures/figA·figB, checker_before_after.md, 자동 생성 runs/stats/capacity_*.csv), 생성 `analysis/final_revision/capG_deliverables.py`. 원본 run은 `result/revG-20261128/raw`(kernel-snapshots 제외).
+- 정리 상태: NVMeVirt 모듈 언로드·마운트 해제 완료(큐가 종료), 장치 점유 없음. 다음 조치: Ablation·전환 지표 재검증은 이번에 새로 돌리지 않음.
